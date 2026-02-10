@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Ruya Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="img/logo.png" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="logo">
+          <a href="index.html"
+            ><img src="img/logo.png" alt="Ruya Indonesia Logo"
+          /></a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#portfolio">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="gallery-section">
+      <div class="container">
+        <h1>About Our Services</h1>
+        <p style="text-align: center; color: #727272; margin-bottom: 1rem">
+          We provide professional photography and studio services. Need a quote?
+          Chat with us on WhatsApp.
+        </p>
+
+        <div style="text-align: center; margin-bottom: 2rem">
+          <a
+            class="cta-button"
+            href="https://wa.me/6282338493346"
+            target="_blank"
+            >Chat on WhatsApp</a
+          >
+        </div>
+
+        <div
+          style="
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            color: #727272;
+          "
+        >
+          <p
+            id="typewriter"
+            style="font-size: 1.1rem; font-weight: 300; min-height: 40px"
+          ></p>
+        </div>
+
+        <div class="gallery-grid" style="margin-top: 2rem">
+          <div
+            class="gallery-item"
+            style="aspect-ratio: auto; padding: 1.25rem; background: #fff"
+          >
+            <h3 style="color: #727272">Wedding Photography</h3>
+            <p style="color: #727272; font-size: 0.95rem">
+              Akad, resepsi, pre-wedding, candid moments.
+            </p>
+          </div>
+
+          <div
+            class="gallery-item"
+            style="aspect-ratio: auto; padding: 1.25rem; background: #fff"
+          >
+            <h3 style="color: #727272">Tedak Siten / Family Events</h3>
+            <p style="color: #727272; font-size: 0.95rem">
+              Birthday, family gatherings, traditional ceremonies.
+            </p>
+          </div>
+
+          <div
+            class="gallery-item"
+            style="aspect-ratio: auto; padding: 1.25rem; background: #fff"
+          >
+            <h3 style="color: #727272">Outdoor & Event</h3>
+            <p style="color: #727272; font-size: 0.95rem">
+              Graduation, corporate events, outdoor portraits.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Ruya Indonesia | All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+      // Simple typewriter effect (vanilla JS)
+      (function () {
+        const el = document.getElementById("typewriter");
+        if (!el) return;
+        const phrases = [
+          "We capture emotions with clean, timeless photos.",
+          "Full-day wedding coverage and bespoke albums.",
+          "Studio portraits and on-location shoots — natural light or flash.",
+          "Quick WhatsApp quotes: https://wa.me/c/6282338493346",
+        ];
+        let idx = 0,
+          charIdx = 0,
+          forward = true;
+
+        function tick() {
+          const current = phrases[idx];
+          if (forward) {
+            charIdx++;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx === current.length) {
+              forward = false;
+              setTimeout(tick, 1200);
+              return;
+            }
+          } else {
+            charIdx--;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx === 0) {
+              forward = true;
+              idx = (idx + 1) % phrases.length;
+            }
+          }
+          setTimeout(tick, forward ? 60 : 30);
+        }
+
+        tick();
+      })();
+    </script>
+  </body>
+</html>
